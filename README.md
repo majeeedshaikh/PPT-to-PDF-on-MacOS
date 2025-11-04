@@ -13,9 +13,33 @@ Convert PowerPoint files (PPT/PPTX) to PDF directly from Finder's right-click me
 - 🎯 **Works with both formats** - Supports `.ppt` and `.pptx` files
 - 🚀 **Command-line support** - Also available as standalone scripts
 
+## 🚀 Quick Installation (For Non-Technical Users)
+
+### Easiest Method: Double-Click Installer
+
+1. **Double-click `INSTALL.sh`** in this folder
+   - If you see a security warning, right-click → "Open" → "Open"
+   - This automatically installs the Quick Action
+
+2. **Enable the Quick Action:**
+   - Open **System Settings** → **Extensions** → **Finder Extensions**
+   - Find **"Convert PPT to PDF"** and toggle it **ON** ✅
+
+3. **Use it!**
+   - Right-click any `.ppt` or `.pptx` file in Finder
+   - Select **Quick Actions** → **Convert PPT to PDF**
+   - Done! The file is now a PDF
+
+### Alternative: Install Workflow Directly
+
+1. **Double-click `Convert PPT to PDF.workflow`**
+2. **Enable in System Settings** → **Extensions** → **Finder Extensions**
+
+See [INSTALL-README.md](INSTALL-README.md) for detailed installation instructions.
+
 ## 📋 Requirements
 
-- macOS (tested on macOS 26+)
+- macOS (tested on macOS 26+, works on older versions too)
 - LibreOffice (for PDF conversion)
 
 ### Installing LibreOffice
@@ -28,37 +52,38 @@ brew install --cask libreoffice
 **Or download manually:**
 Download from [LibreOffice website](https://www.libreoffice.org/download/)
 
-## 🚀 Quick Setup (Finder Quick Action)
+## 🔧 Manual Setup (For Advanced Users)
 
-### Step 1: Install LibreOffice
-Make sure LibreOffice is installed (see Requirements above).
+If you prefer to set up the Quick Action manually in Automator:
 
-### Step 2: Create Quick Action in Automator
+### Step 1: Open Automator
 
-1. **Open Automator**
-   - Press `Cmd + Space` (Spotlight)
-   - Type "Automator" and press Enter
-   - Or go to **Applications** → **Automator**
+1. Press `Cmd + Space` (Spotlight)
+2. Type "Automator" and press Enter
+3. Or go to **Applications** → **Automator**
 
-2. **Create New Quick Action**
-   - Click **File** → **New**
-   - Select **Quick Action** (NOT "Service")
-   - Click **Choose**
+### Step 2: Create New Quick Action
 
-3. **Configure the Quick Action**
-   - At the top, set:
-     - **Workflow receives current:** `files or folders`
-     - **in:** `Finder`
+1. Click **File** → **New**
+2. Select **Quick Action** (NOT "Service")
+3. Click **Choose**
 
-4. **Add Shell Script Action**
-   - In the left sidebar, search for **"Run Shell Script"**
-   - Drag it into the workflow area (right side)
-   - Set **Shell:** `/bin/bash`
-   - Set **Pass input:** `as arguments` (from dropdown)
+### Step 3: Configure the Quick Action
 
-5. **Add the Script Code**
-   - Copy the entire script from `automator-script-inline.sh` in this repository
-   - Or paste this into the script box:
+- At the top, set:
+  - **Workflow receives current:** `files or folders`
+  - **in:** `Finder`
+
+### Step 4: Add Shell Script Action
+
+1. In the left sidebar, search for **"Run Shell Script"**
+2. Drag it into the workflow area (right side)
+3. Set **Shell:** `/bin/bash`
+4. Set **Pass input:** `as arguments` (from dropdown)
+
+### Step 5: Add the Script Code
+
+Copy the entire script from `automator-script-inline.sh` in this repository, or paste this:
 
 ```bash
 INPUT_FILE="$1"
@@ -120,25 +145,19 @@ else
 fi
 ```
 
-6. **Save the Workflow**
-   - Press `Cmd + S` or go to **File** → **Save**
-   - Name it: **"Convert PPT to PDF"**
-   - It will automatically save to `~/Library/Services/`
-   - Click **Save**
+### Step 6: Save the Workflow
 
-7. **Enable the Quick Action**
-   - Open **System Settings** (or System Preferences on older macOS)
-   - Go to **Extensions** → **Finder Extensions**
-   - Find **"Convert PPT to PDF"** in the list
-   - **Toggle it ON** ✅
+1. Press `Cmd + S` or go to **File** → **Save**
+2. Name it: **"Convert PPT to PDF"**
+3. It will automatically save to `~/Library/Services/`
+4. Click **Save**
 
-### Step 3: Use It!
+### Step 7: Enable the Quick Action
 
-1. Right-click on any `.ppt` or `.pptx` file in Finder
-2. Look for **"Quick Actions"** in the context menu
-3. Click **"Convert PPT to PDF"**
-4. The original file will be replaced with a PDF version
-5. You'll see a notification when conversion completes
+1. Open **System Settings** (or System Preferences on older macOS)
+2. Go to **Extensions** → **Finder Extensions**
+3. Find **"Convert PPT to PDF"** in the list
+4. **Toggle it ON** ✅
 
 ## 💻 Command-Line Usage
 
@@ -202,6 +221,10 @@ python3 ppt-to-pdf.py presentation.pptx
 - Make sure you're using the **inline script** in Automator (not calling an external file)
 - The script should be pasted directly into the "Run Shell Script" action
 
+### Can't double-click INSTALL.sh
+- Right-click the file → **Open With** → **Terminal**
+- Or open Terminal and run: `bash INSTALL.sh`
+
 ### Conversion fails
 - Check that LibreOffice is properly installed
 - Verify the file is a valid `.ppt` or `.pptx` file
@@ -212,6 +235,9 @@ python3 ppt-to-pdf.py presentation.pptx
 ```
 .
 ├── README.md                    # This file
+├── INSTALL.sh                   # Easy installer script (double-click to install)
+├── INSTALL-README.md            # Detailed installation guide
+├── Convert PPT to PDF.workflow # Pre-built workflow (double-click to install)
 ├── convert-ppt-to-pdf.sh       # Bash script for command-line use
 ├── ppt-to-pdf.py               # Python script for command-line use
 └── automator-script-inline.sh  # Script code for Automator Quick Action
