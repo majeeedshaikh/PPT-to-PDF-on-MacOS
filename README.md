@@ -2,6 +2,9 @@
 
 Convert PowerPoint files (PPT/PPTX) to PDF directly from Finder's right-click menu. The converted PDF **replaces** the original file in the same location.
 
+<img width="729" height="568" alt="Screenshot 2025-11-04 at 8 37 23 AM" src="https://github.com/user-attachments/assets/97def2ae-c5e2-456a-9818-cb7670709910" />
+
+
 ## ✨ Features
 
 - 🖱️ **Right-click conversion** - Convert PPT files directly from Finder
